@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Popup Image Switch</title>
+
+<style>
+    body {
+        font-family: Arial;
+        padding: 20px;
+        transition: background 0.4s, color 0.4s;
+    }
+
+    /* Popup background */
+    #popupBackground {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Popup box */
+    #popupBox {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    #popupImage {
+        width: 300px;
+        border-radius: 10px;
+    }
+
+    .closeBtn {
+        margin-top: 15px;
+        padding: 8px 15px;
+        border: none;
+        background: #ff5c5c;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .switch {
+        position: relative;
+        width: 60px;
+        height: 35px;
+        display: inline-block;
+    }
+
+    .switch input {
+        display: none;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        background-color: #ccc;
+        border-radius: 30px;
+        inset: 0;
+        transition: 0.3s;
+    }
+
+    .slider:before {
+        content: "";
+        position: absolute;
+        height: 24px;
+        width: 24px;
+        left: 3px;
+        bottom: 5px;
+        background: white;
+        border-radius: 50%;
+        transition: 0.3s;
+    }
+
+    input:checked + .slider {
+        background: #4caf50;
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(30px);
+    }
+</style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+<div id="popupBackground">
+    <div id="popupBox">
+        <img id="popupImage" src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/F1F2/production/_118283916_b19c5a1f-162b-410b-8169-f58f0d153752.jpg">
+        <button class="closeBtn" id="closePopup">Close</button>
+    </div>
+</div>
+
+<h2>Please leave and never come back!</h2>
+
+<p>This is not the page you are looking for</p>
+
+<label class="switch">
+    <input type="checkbox" id="togglePopup">
+    <span class="slider"></span>
+</label>
+
+<h3>This switch does nothing</h3>
+
+<script>
+    const togglePopup = document.getElementById("togglePopup");
+    const popupBg = document.getElementById("popupBackground");
+    const closeBtn = document.getElementById("closePopup");
+
+    togglePopup.addEventListener("change", () => {
+        popupBg.style.display = togglePopup.checked ? "flex" : "none";
+    });
+
+    closeBtn.addEventListener("click", () => {
+        popupBg.style.display = "none";
+        togglePopup.checked = false;
+    });
+</script>
+
+</body>
+</html>
